@@ -1,0 +1,16 @@
+#pragma once
+#include <F4SE/F4SE.h>
+#include <RE/Fallout.h>
+#include <REL/Relocation.h>
+#include <spdlog/spdlog.h>
+#include <Windows.h>
+#include <algorithm>
+#include <cctype>
+#include <cstdint>
+#include <filesystem>
+#include <memory>
+#include <set>
+#include <string>
+#include <string_view>
+#include <variant>
+#include <vector>
