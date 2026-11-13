@@ -5,8 +5,10 @@
 #include <spdlog/spdlog.h>
 #include <Windows.h>
 #include <algorithm>
+#include <array>
 #include <cctype>
 #include <cstdint>
+#include <cstring>
 #include <filesystem>
 #include <memory>
 #include <set>

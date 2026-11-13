@@ -19,6 +19,7 @@ add_library(GardenOfEdenVRExtended SHARED
   src/Plugin.cpp
   src/Natives.cpp
   src/NativeEvents.cpp
+  src/LoadedAmmo.cpp
   "${CMAKE_CURRENT_BINARY_DIR}/version.rc")
 target_compile_features(GardenOfEdenVRExtended PRIVATE cxx_std_23)
 target_compile_definitions(GardenOfEdenVRExtended PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX NOMMNOSOUND UNICODE _UNICODE)

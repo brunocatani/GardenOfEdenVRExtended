@@ -1,4 +1,5 @@
 #include "PCH.h"
+#include "LoadedAmmo.h"
 #include "NativeEvents.h"
 #include "Natives.h"
 #include <ShlObj.h>
@@ -79,6 +80,7 @@ extern "C" __declspec(dllexport) bool F4SEAPI F4SEPlugin_Load(const F4SE::LoadIn
             return false;
         }
         F4SE::Init(load, false);
+        goevr::ammo::verifyEngineCode();
         const auto* papyrus = F4SE::GetPapyrusInterface();
         if (!papyrus || !papyrus->Register(goevr::bindNatives)) {
             spdlog::error("Papyrus registration failed");

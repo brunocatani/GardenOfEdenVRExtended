@@ -1,9 +1,11 @@
 #include "PCH.h"
 #include "Natives.h"
 
+#include "LoadedAmmo.h"
 #include "NativeEvents.h"
 
-// Garden of Eden natives that the VR port (Nexus 108132) does not register. Signatures and return
+// Garden of Eden natives that the VR port (Nexus 108132) does not register, plus the ones it
+// registers but that crash in VR. Signatures and return
 // values follow the GardenOfEden*.psc declarations the port ships. Every engine call below was
 // checked against Fallout4VR.exe 1.2.72 (see README.md, "Engine functions").
 namespace goevr
@@ -38,6 +40,18 @@ namespace goevr
                 level = (std::max)(level, detector->RequestDetectionLevel(a_actor));
             }
             return level;
+        }
+
+        // GardenOfEden.GetEquippedWeaponLoadedAmmoCount(Actor akActor) -> Int
+        // Replaces the VR port's version, which reads a null array on the player and crashes the
+        // game (GardenOfEdenPapyrusExtenderVR.dll+524F1, on equipping the Garmin Foretrex).
+        std::int32_t getEquippedWeaponLoadedAmmoCount(std::monostate, RE::Actor* a_actor)
+        {
+            static bool logged = false;
+            if (!std::exchange(logged, true)) {
+                spdlog::info("GetEquippedWeaponLoadedAmmoCount served by GardenOfEdenVRExtended");
+            }
+            return ammo::loadedAmmoCount(a_actor);
         }
 
         // GardenOfEden.IsTakingRadDamageFromActiveEffect(Actor akActor) -> Bool
@@ -124,6 +138,9 @@ namespace goevr
         a_vm->BindNativeMethod("GardenOfEden", "IsPipboyFlashlightOn", isPipboyFlashlightOn, kMainThread);
         a_vm->BindNativeMethod("GardenOfEden", "GetDetectionLevel", getDetectionLevel, kMainThread);
         a_vm->BindNativeMethod("GardenOfEden", "IsTakingRadDamageFromActiveEffect", isTakingRadDamageFromActiveEffect, kMainThread);
+        // The VR port binds this name too. F4SE runs Papyrus registrations in plugin load order and
+        // loads GardenOfEdenVRExtended.dll after GardenOfEdenPapyrusExtenderVR.dll, so this binding wins.
+        a_vm->BindNativeMethod("GardenOfEden", "GetEquippedWeaponLoadedAmmoCount", getEquippedWeaponLoadedAmmoCount, kMainThread);
         a_vm->BindNativeMethod("GardenOfEden2", "AreHostileActorsNear", areHostileActorsNear, kMainThread);
         a_vm->BindNativeMethod("GardenOfEden2", "ForceTransitionToIdle", forceTransitionToIdle, kMainThread);
         a_vm->BindNativeMethod("GardenOfEden3", "UpdateAnimation", updateAnimation, kMainThread);
