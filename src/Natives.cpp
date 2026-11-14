@@ -3,11 +3,12 @@
 
 #include "LoadedAmmo.h"
 #include "NativeEvents.h"
+#include "goe/Bind.h"
 
-// Garden of Eden natives that the VR port (Nexus 108132) does not register, plus the ones it
-// registers but that crash in VR. Signatures and return
-// values follow the GardenOfEden*.psc declarations the port ships. Every engine call below was
-// checked against Fallout4VR.exe 1.2.72 (see README.md, "Engine functions").
+// Garden of Eden natives for Fallout 4 VR: the v8.0 natives ported in src/goe, plus natives from
+// later Garden of Eden versions implemented here. Signatures and return values follow the
+// GardenOfEden*.psc declarations this mod ships. Every engine call was checked against
+// Fallout4VR.exe 1.2.72 (see README.md, "Engine functions").
 namespace goevr
 {
     namespace
@@ -135,11 +136,16 @@ namespace goevr
         // Not callable from tasklets: the VM runs each call on the main thread, which the engine
         // reads below and the event registry (NativeEvents.h) require.
         constexpr bool kMainThread = false;
+        goe::bindFormNatives(*a_vm);
+        goe::bindAliasNatives(*a_vm);
+        goe::bindReferenceNatives(*a_vm);
+        goe::bindPlayerNatives(*a_vm);
+        goe::bindVatsNatives(*a_vm);
+        goe::bindSearchNatives(*a_vm);
+        goe::bindStringNatives(*a_vm);
         a_vm->BindNativeMethod("GardenOfEden", "IsPipboyFlashlightOn", isPipboyFlashlightOn, kMainThread);
         a_vm->BindNativeMethod("GardenOfEden", "GetDetectionLevel", getDetectionLevel, kMainThread);
         a_vm->BindNativeMethod("GardenOfEden", "IsTakingRadDamageFromActiveEffect", isTakingRadDamageFromActiveEffect, kMainThread);
-        // The VR port binds this name too. F4SE runs Papyrus registrations in plugin load order and
-        // loads GardenOfEdenVRExtended.dll after GardenOfEdenPapyrusExtenderVR.dll, so this binding wins.
         a_vm->BindNativeMethod("GardenOfEden", "GetEquippedWeaponLoadedAmmoCount", getEquippedWeaponLoadedAmmoCount, kMainThread);
         a_vm->BindNativeMethod("GardenOfEden2", "AreHostileActorsNear", areHostileActorsNear, kMainThread);
         a_vm->BindNativeMethod("GardenOfEden2", "ForceTransitionToIdle", forceTransitionToIdle, kMainThread);

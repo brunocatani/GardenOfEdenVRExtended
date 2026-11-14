@@ -10,7 +10,10 @@
 #include <cstdint>
 #include <cstring>
 #include <filesystem>
+#include <format>
+#include <functional>
 #include <memory>
+#include <random>
 #include <set>
 #include <string>
 #include <string_view>

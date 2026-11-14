@@ -20,7 +20,14 @@ add_library(GardenOfEdenVRExtended SHARED
   src/Natives.cpp
   src/NativeEvents.cpp
   src/LoadedAmmo.cpp
+  src/goe/AliasNatives.cpp
+  src/goe/FormNatives.cpp
+  src/goe/PlayerNatives.cpp
+  src/goe/ReferenceNatives.cpp
+  src/goe/SearchNatives.cpp
+  src/goe/StringNatives.cpp
   "${CMAKE_CURRENT_BINARY_DIR}/version.rc")
+target_include_directories(GardenOfEdenVRExtended PRIVATE src)
 target_compile_features(GardenOfEdenVRExtended PRIVATE cxx_std_23)
 target_compile_definitions(GardenOfEdenVRExtended PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX NOMMNOSOUND UNICODE _UNICODE)
 target_compile_options(GardenOfEdenVRExtended PRIVATE /W4 /wd4715 /utf-8 /Zi /permissive-)
