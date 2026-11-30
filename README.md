@@ -2,6 +2,8 @@
 
 An F4SE plugin that provides Garden of Eden Papyrus Script Extender functions in Fallout 4 VR. It ports the natives of Garden of Eden v8.0, whose source is MIT-licensed (`LICENSE-GardenOfEden.txt`), checks each against `Fallout4VR.exe` 1.2.72, and adds functions from later Garden of Eden versions. It binds them to Garden of Eden's `GardenOfEden`, `GardenOfEden2`, `GardenOfEden3` and `GardenOfEdenEvents` scripts, which are installed with it. It replaces the closed VR port of Garden of Eden: install one or the other, not both.
 
+**Garden of Eden VR Extended is a personal mod.** The author will not release it on Nexus Mods, so do not expect it there: what is in this repository is all that is provided. It has no packaged release and no support, and you build and use it at your own risk. You may use its code in your own mods. You may not release it, or bundle it into your own mod, mod list or pack, without the author's explicit permission. See [License](#license).
+
 ## Functions
 
 Signatures follow the `GardenOfEden*.psc` scripts installed with the plugin. A script function this plugin does not bind fails with Papyrus's unbound-native error.
@@ -71,3 +73,21 @@ Checked in `Fallout4VR.exe` 1.2.72:
 ## Building
 
 Needs CommonLibF4VR and vcpkg. Configure with `cmake --preset custom-fast` after copying `CMakeUserPresets.json.template` to `CMakeUserPresets.json` and setting the CommonLibF4VR path and the mod folder, then build with `cmake --build build-fast --config Release`.
+
+## Credits
+
+- **GELUXRUM** and **LarannKiar** for Garden of Eden Papyrus Script Extender, whose v8.0 natives this plugin ports and whose scripts it binds to.
+- The **F4SE team** and the **CommonLibF4 and CommonLibF4VR maintainers**.
+
+## License
+
+[Personal Mod License](LICENSE): the GNU GPL v3's terms with two added rules. In short:
+
+- You may read, build, run and change Garden of Eden VR Extended for yourself.
+- You may copy parts of its code into a different mod of your own. Those parts are then under the GNU GPL v3.
+- You may not release Garden of Eden VR Extended, a build of it or a renamed or repackaged version of it, on Nexus Mods or any other mod site, mod list, collection or pack, without the author's explicit permission.
+- You may not bundle it into your own mod, mod list or pack without that permission. Name it as a requirement and link to this repository.
+
+The license text decides; this summary does not replace it.
+
+The natives ported from Garden of Eden v8.0 (`src/goe`) come from MIT-licensed source; its notice is kept in [LICENSE-GardenOfEden.txt](LICENSE-GardenOfEden.txt).
